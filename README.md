@@ -1,6 +1,6 @@
 # Reckoner
 
-A complete gruvbox Wayland shell for Arch Linux — Hyprland + Quickshell bar, side panels, launcher, notifications, emoji picker, and dotfiles.
+A complete desktop shell built with Quickshell, made for Hyprland.
 
 > The only shell that truly gets out of your way.
 
