@@ -1,0 +1,12 @@
+# Live-ISO-only tooling: needed to install the target, not part of the installed
+# system. Official repos only.
+# One package per line; comments and blank lines are ignored.
+
+arch-install-scripts
+sgdisk
+parted
+dosfstools
+e2fsprogs
+rsync
+git
+networkmanager

@@ -1,0 +1,44 @@
+# Shell/runtime packages for Reckoner.
+# Read by install.sh and reused by the ISO profile. Official repos only.
+# One package per line; comments and blank lines are ignored.
+
+# compositor + shell
+hyprland
+quickshell
+kitty
+
+# session / audio
+networkmanager
+pipewire
+pipewire-audio
+wireplumber
+
+# clipboard / notifications
+cliphist
+wl-clipboard
+libnotify
+
+# media / brightness / screenshots
+playerctl
+brightnessctl
+hyprshot
+grim
+slurp
+
+# emoji data + sounds
+noctalia
+sound-theme-freedesktop
+
+# fonts
+ttf-jetbrains-mono
+ttf-jetbrains-mono-nerd
+
+# tools
+btop
+starship
+rsync
+fastfetch
+fish
+
+# QtMultimedia is required by TypingFeedback.qml and Launcher.qml
+qt6-multimedia

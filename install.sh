@@ -64,7 +64,7 @@ run() {
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dest="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-for f in sync.sh hypr/hyprland.lua quickshell/shell.qml kitty/kitty.conf \
+for f in sync.sh packages/runtime.packages hypr/hyprland.lua quickshell/shell.qml kitty/kitty.conf \
          starship/starship.toml btop/btop.conf systemd/user/cliphist.service; do
     [ -f "$REPO/$f" ] || die "not a rice checkout — missing $REPO/$f"
 done
@@ -91,23 +91,15 @@ else
 fi
 
 # ──────────────────────────────────────────────────────────────── packages
-# Everything the configs and scripts spawn at runtime, in one list. All are
-# official-repo packages, so no AUR helper is needed. rsync is required by
-# sync.sh, pw-play (flowstate bells) lives in pipewire-audio, the emoji data
-# in noctalia, the bell sounds in sound-theme-freedesktop.
-packages=(
-    hyprland quickshell kitty
-    networkmanager
-    pipewire pipewire-audio wireplumber
-    cliphist wl-clipboard libnotify
-    playerctl brightnessctl
-    hyprshot grim slurp
-    noctalia sound-theme-freedesktop
-    ttf-jetbrains-mono ttf-jetbrains-mono-nerd
-    btop
-    starship
-    rsync
-)
+# Single source of truth: packages/runtime.packages, also reused by the ISO.
+# All are official-repo packages, so no AUR helper is needed. rsync is required
+# by sync.sh, pw-play (flowstate bells) lives in pipewire-audio, the emoji data
+# in noctalia, the bell sounds in sound-theme-freedesktop, and QtMultimedia is
+# required by TypingFeedback.qml and Launcher.qml.
+manifest="$REPO/packages/runtime.packages"
+[ -f "$manifest" ] || die "missing package manifest: $manifest"
+mapfile -t packages < <(sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$manifest")
+[ "${#packages[@]}" -gt 0 ] || die "package manifest is empty: $manifest"
 
 step "packages"
 missing=()
@@ -228,7 +220,7 @@ if [ "$DRY" -eq 1 ]; then
     say "skipping binary check in dry-run"
 else
     for c in quickshell qs kitty hyprctl hyprshot grim slurp wpctl btop pw-play \
-             cliphist wl-copy wl-paste nmcli playerctl brightnessctl notify-send rsync starship; do
+             cliphist wl-copy wl-paste nmcli playerctl brightnessctl notify-send rsync starship fish fastfetch; do
         command -v "$c" >/dev/null 2>&1 || missbin+=("$c")
     done
 fi
