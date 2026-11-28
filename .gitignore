@@ -9,3 +9,13 @@
 .env.*
 improvements.txt
 improvements.txt.*
+
+# Local agent infrastructure — see docs/AGENT-INFRA.md
+.agents/
+.opencode/
+scripts/agents-link.sh
+
+# ISO build output
+out/
+*.iso
+
