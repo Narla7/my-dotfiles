@@ -5,7 +5,7 @@ import QtQuick
 // Calendar sidebar — right-edge column like the clipboard/launcher. Shows the
 // current month's days only (no week numbers), a progress bar for how much of
 // the month has passed, left/right month stepping (buttons and arrow keys),
-// and a 1px outline on today. mod+C toggles it.
+// and a 1px outline on today. mod+M toggles it.
 SidePanelWindow {
     id: calendar
 
