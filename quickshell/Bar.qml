@@ -473,6 +473,7 @@ PanelWindow {
             id: centerGroup
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
+            spacing: 8
 
             Text {
                 id: clockText
@@ -487,7 +488,7 @@ PanelWindow {
             Text {
                 id: dateText
                 anchors.verticalCenter: parent.verticalCenter
-                text: "· " + Qt.formatDate(clock.date, "ddd, MMM d")
+                text: Qt.formatDate(clock.date, "ddd, MMM d")
                 color: bar.pal.muted
                 font.family: bar.pal.font
                 font.pixelSize: 11
