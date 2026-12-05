@@ -31,29 +31,31 @@ unproven claim is not.
 | P1.1 | Single package manifest (`packages/runtime.packages`) | done | `install.sh` reads it | 2026-11-28 |
 | P1.2 | `qt6-multimedia` gap fixed | done | manifest + `pacman -Q` | 2026-11-28 |
 | P1.3 | `fish` runtime dependency declared | done | manifest | 2026-11-28 |
-| P1.4 | Starship activated for fish | OPEN | — | — |
+| P1.4 | Starship activated for fish | done (distro) | `making.sh` writes `/etc/fish/conf.d/starship.fish` and verifies it; `install.sh` on an existing machine still uses the user's own fish config | 2026-11-29 |
 | P1.5 | `install.sh` idempotent / runs twice | UNVERIFIED | needs dry-run twice | — |
-| P1.6 | User creation, password, sudo, ly (distro installer) | OPEN | — | — |
+| P1.6 | User creation, password, sudo, ly (distro installer) | written, UNVERIFIED | `making.sh`: chroot script creates user, wheel sudoers, enables `ly.service`; `arch-chroot ... su - user -c "cd ~/reckoner && ./install.sh"` | 2026-11-29 |
+| P1.7 | Shipped config has no app-specific keybinds | done | `grep -n 'zen-browser\|obsidian\|spotify\|zeditor\|nautilus\|opencode' hypr/hyprland.lua` → no binds; `./sync.sh`; `hyprctl reload`; `hyprctl configerrors` empty | 2026-11-29 |
 
 ## Phase 2 — archiso profile
 
 | ID | Task | Status | Evidence | Date |
 |---|---|---|---|---|
-| P2.1 | Host tooling installed (archiso, qemu-full, edk2-ovmf) | OPEN | `pacman -Q` | — |
-| P2.2 | Profile created from releng | OPEN | — | — |
-| P2.3 | `packages.x86_64` | OPEN | — | — |
-| P2.4 | airootfs payload | OPEN | — | — |
-| P2.5 | efiboot entries | OPEN | — | — |
-| P2.6 | Build succeeds | OPEN | `mkarchiso` log | — |
+| P2.1 | Host tooling installed (archiso, qemu-full, edk2-ovmf) | done | `pacman -Q archiso qemu-full edk2-ovmf` → 92-1, 11.1.3-1, 202608-1 | 2026-11-29 |
+| P2.2 | Profile created from releng | done | `cp -a /usr/share/archiso/configs/releng archiso/reckoner`; UEFI-only `profiledef.sh` | 2026-11-29 |
+| P2.3 | `packages.x86_64` | done | releng + `packages/system.packages` + `packages/runtime.packages`, deduplicated | 2026-11-29 |
+| P2.4 | airootfs payload | done | `airootfs/usr/local/share/reckoner/` + `/usr/local/bin/reckoner-install`; tty1 autostart | 2026-11-29 |
+| P2.5 | efiboot entries | done | `efiboot/loader/entries/01-archiso-linux.conf` titled Reckoner OS; systemd-boot | 2026-11-29 |
+| P2.6 | Build succeeds | done | `sudo mkarchiso -v -w /var/tmp/reckoner-work -o out/ archiso/reckoner` → exit 0, `out/reckoner-0.1.0-alpha-x86_64.iso` (1.7G); xorriso listing + `unsquashfs -l` confirm kernel, initramfs, loader entries, payload | 2026-11-29 |
 
 ## Phase 3 — installer / ISO integration
 
 | ID | Task | Status | Evidence | Date |
 |---|---|---|---|---|
-| P3.1 | Installer phases | OPEN | — | — |
-| P3.2 | Disk confirmation gate | OPEN | — | — |
-| P3.3 | Logging + failure reporting | OPEN | — | — |
-| P3.4 | Does not target live medium | OPEN | — | — |
+| P3.1 | Installer phases | written (single file), UNVERIFIED | `bash -n making.sh` OK; `RECKONER_DISK=/dev/nvme0n1 ./making.sh --dry-run` → plan printed, no writes | 2026-11-29 |
+| P3.2 | Disk confirmation gate | written, UNVERIFIED | `read -rp "Type 'yes' to erase $DISK"` in `making.sh`; dry run exits before it | 2026-11-29 |
+| P3.3 | Logging + failure reporting | written, UNVERIFIED | `exec > >(tee -a /tmp/reckoner-install.log)` + `ERR` trap with line number | 2026-11-29 |
+| P3.4 | Does not target live medium | written, UNVERIFIED | `live_disk()` walks `findmnt /run/archiso/bootmnt` → `lsblk PKNAME`; live disk excluded from the menu | 2026-11-29 |
+| P3.5 | Static review of making.sh | done | Fixed: `su -` used fish before it was installed (now bash → `chsh` after install.sh); `/etc/sudoers.d` created; system-wide starship for fish; reserved usernames rejected; timezone path validation; zram/loop disks excluded; install log copied to `/var/log` | 2026-11-29 |
 
 ## Phase 4 — desktop packaging
 
@@ -89,8 +91,26 @@ unproven claim is not.
 
 | ID | Task | Status | Evidence | Date |
 |---|---|---|---|---|
-| P7.1 | Name + version | OPEN | — | — |
-| P7.2 | README + install docs | OPEN | — | — |
-| P7.3 | Checksums | OPEN | — | — |
+| P7.1 | Name + version | done | `iso_name="reckoner"`, `iso_version="0.1.0-alpha"` in `archiso/reckoner/profiledef.sh` | 2026-11-29 |
+| P7.2 | README + install docs | done | `README.md` Reckoner OS (alpha) section: making.sh, build-iso.sh, scope | 2026-11-29 |
+| P7.3 | Checksums | done | `sha256sum out/reckoner-0.1.0-alpha-x86_64.iso` → `out/reckoner-0.1.0-alpha-x86_64.iso.sha256` | 2026-11-29 |
 | P7.4 | Known issues | OPEN | — | — |
 | P7.5 | NOTICE / attribution | OPEN | — | — |
+
+## Website visual pass
+
+| Task | Status | Evidence | Date |
+|---|---|---|---|
+| Gruvbox visual pass with shorter copy | done | Existing sections and screenshots retained; `website/index.html`, `styles.css`, `app.js` updated; no em dashes in page code | 2026-12-01 |
+| Browser and interaction verification | done | `node --check website/app.js` PASS; headless Firefox: all 11 gallery tabs, ArrowDown/End/Home, copy, active nav, reveals, and local requests PASS at 320/390/768/1024/1440 px; no overflow or console errors | 2026-12-01 |
+| Accessibility and fallback verification | done | axe-core WCAG 2 A/AA + 2.1 AA: 0 violations; reduced-motion: 0 hidden reveals; JavaScript disabled: 0 hidden reveals and hero image loaded | 2026-12-01 |
+| Matrix layer | done | Structure unchanged; all standalone ASCII art and unused styles removed; throttled animated canvas, heading glitches, and screenshot scanlines retained; animation, hover, automatic glitch, responsive suite, and axe checks PASS | 2026-12-01 |
+| Interactive cursor | done | Square reticle, five-glyph ASCII trail, action labels, press states, and magnetic buttons; pointer, timeout, magnetic, responsive, and axe checks PASS; disabled for reduced motion | 2026-12-01 |
+| Production deployment | done | Wrangler 4.169.1 Pages deployment `e5af3652` on `main`; production HTML/CSS/JS SHA-256 hashes match local files; health and media return 200; production browser smoke test: 0 ASCII artifacts, matrix and cursor active, 0 console errors | 2026-12-01 |
+
+## Desktop changes
+
+| Task | Status | Evidence | Date |
+|---|---|---|---|
+| Disable all Hyprland and Quickshell shadows | done | Desktop and ISO Hyprland configs set `decoration.shadow.enabled = false`; `./sync.sh`; `hyprctl reload`; `hyprctl configerrors` empty; `hyprctl getoption decoration:shadow:enabled` → `bool: false`; Quickshell shadow/effect grep → no matches; `qs log` → no QML/JS errors | 2026-12-01 |
+| Wallpaper switcher (`mod+SHIFT+W`) | done (keyboard/click injection UNVERIFIED) | New `quickshell/WallpaperSwitcher.qml` + save/restore in `Wallpaper.qml`; `hyprctl binds` → `modmask: 65` `key: W`; `qs ipc call bar wallpaper` → `hyprctl layers` shows `quickshell-wallpaper-switcher` 380x1080; panel listed `rockman.png` plus test png/jpg files with spaces and `#`; apply wrote `/home/narla/.config/quickshell/wallpapers/test blue.png` to `~/.local/state/narla-shell/wallpaper` and the blue image rendered; restart (`pkill -x quickshell; qs -d`) restored the saved path and the active border; test images removed; `./sync.sh`; `diff -r quickshell ~/.config/quickshell` → exit 0; `hyprctl configerrors` empty; post-restart `qs log` has no QML errors. Arrow/Enter/click delivery not machine-tested (no input injection; `uinput` module unavailable) | 2026-12-05 |

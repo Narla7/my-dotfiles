@@ -44,11 +44,7 @@ hl.config({
             ignore_opacity = false,
         },
         shadow = {
-            enabled = true,
-            range = 10,
-            render_power = 3,
-            color = "rgba(0, 0, 0, 0.6)",
-            offset = "2 2",
+            enabled = false,
         },
     },
     animations = {
@@ -128,9 +124,9 @@ hl.window_rule({ match = { class = "^(kitty)$" }, rounding = 0, border_size = 2,
 
 -- ──────────────────────────────────────────────────────────── keybinds
 -- apps
+-- Optional launchers (zen-browser, nautilus, obsidian, spotify, zeditor,
+-- opencode) are deliberately not bound out of the box. Add your own here.
 hl.bind(mod .. "SPACE", hl.dsp.exec_cmd("qs ipc call bar launcher"))
-hl.bind(mod .. "SHIFT + RETURN", hl.dsp.exec_cmd("zen-browser"))
-hl.bind(mod .. "SHIFT + F", hl.dsp.exec_cmd("nautilus"))
 hl.bind(mod .. "RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. "E", hl.dsp.exec_cmd("qs ipc call bar emoji"))
 hl.bind(mod .. "C", hl.dsp.exec_cmd("qs ipc call bar clipboard"))
@@ -142,11 +138,9 @@ hl.bind(mod .. "SHIFT + M", hl.dsp.exec_cmd("qs ipc call bar mpris"))
 hl.bind(mod .. "N", hl.dsp.exec_cmd("qs ipc call bar notifications"))
 -- wifi sidebar (audio lives on mod+A)
 hl.bind(mod .. "W", hl.dsp.exec_cmd("qs ipc call bar wifi"))
-hl.bind(mod .. "SHIFT + O", hl.dsp.exec_cmd("obsidian"))
-hl.bind(mod .. "SHIFT + S", hl.dsp.exec_cmd("spotify"))
-hl.bind(mod .. "SHIFT + C", hl.dsp.exec_cmd("kitty -e opencode"))
-hl.bind(mod .. "SHIFT + Z", hl.dsp.exec_cmd("zeditor"))
 hl.bind(mod .. "A", hl.dsp.exec_cmd("qs ipc call bar audio"))
+-- wallpaper switcher sidebar
+hl.bind(mod .. "SHIFT + W", hl.dsp.exec_cmd("qs ipc call bar wallpaper"))
 
 -- window management
 -- close() asks the app to close just the focused window (graceful, like

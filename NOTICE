@@ -1,0 +1,34 @@
+Reckoner OS — third-party attribution
+=====================================
+
+Reckoner OS is MIT licensed, Copyright (c) 2026 Narla.
+
+Omarchy
+-------
+Copyright (c) David Heinemeier Hansson
+MIT License — https://github.com/omacom/omarchy
+Pinned commit: ff28eab82eaa655a11a03203c8e0fe5bc01e7de1
+
+Adapted in `making.sh`:
+- Full-disk partition geometry: 1 MiB start, 2 GiB FAT32 ESP, remainder for
+  root. The filesystem (ext4), bootloader (systemd-boot) and package handling
+  are Reckoner's own, not Omarchy's.
+- Setup-form flow: username/password prompts, timezone picker, review step.
+  Reckoner prompts for a hostname explicitly instead of deriving one from DMI.
+
+Omarchy ISO
+-----------
+Copyright (c) 2026 Anton Hvornum
+MIT License — https://github.com/omacom/omarchy-iso
+Pinned commit: 8513a2c43896da2f744849fdc6f25679ed18f156
+
+Source read for the partition layout and full-disk installer flow:
+- `configs/airootfs/root/configurator` (partition sizes, ESP/root layout)
+- `configs/airootfs/usr/share/omarchy-iso/disk-partitioning.sh` (disk candidate
+  discovery and live-medium exclusion)
+
+The `archinstall` JSON, Limine/UKI boot chain, btrfs subvolume layout, LUKS
+default and Python orchestrator were deliberately not ported.
+
+Both projects' MIT licence texts are available in their repositories. Reckoner
+reuses no Omarchy images, themes, icons or runtime files.

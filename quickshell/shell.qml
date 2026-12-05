@@ -18,11 +18,12 @@ ShellRoot {
     property bool audioOpen: false
     property bool flowstateOpen: false
     property bool sysmonOpen: false
+    property bool wallpaperOpen: false
 
     // incremented by Notifications.qml on each notification, cleared by the bell
     property int unreadNotifications: 0
 
-    readonly property bool sidePanelOpen: calendarOpen || clipboardOpen || emojiOpen || launcherOpen || systemMenuOpen || notificationCenterOpen || mprisOpen || wifiOpen || audioOpen || flowstateOpen || sysmonOpen
+    readonly property bool sidePanelOpen: calendarOpen || clipboardOpen || emojiOpen || launcherOpen || systemMenuOpen || notificationCenterOpen || mprisOpen || wifiOpen || audioOpen || flowstateOpen || sysmonOpen || wallpaperOpen
 
     function closeAllBut(which) {
         calendarOpen = which === "calendar";
@@ -36,6 +37,7 @@ ShellRoot {
         audioOpen = which === "audio";
         flowstateOpen = which === "flowstate";
         sysmonOpen = which === "sysmon";
+        wallpaperOpen = which === "wallpaper";
     }
 
     function openClipboard() {
@@ -87,7 +89,13 @@ ShellRoot {
         closeAllBut(sysmonOpen ? "" : "sysmon");
     }
 
-    Wallpaper {}
+    function openWallpaper() {
+        closeAllBut(wallpaperOpen ? "" : "wallpaper");
+    }
+
+    Wallpaper {
+        id: wallpaperSurface
+    }
 
     Bar {
         shell: root
@@ -129,6 +137,11 @@ ShellRoot {
 
     SystemMonitor {
         shell: root
+    }
+
+    WallpaperSwitcher {
+        shell: root
+        wallpaper: wallpaperSurface
     }
 
     Clipboard {
@@ -207,6 +220,10 @@ ShellRoot {
 
         function sysmon() {
             root.openSysmon();
+        }
+
+        function wallpaper() {
+            root.openWallpaper();
         }
 
         function close() {

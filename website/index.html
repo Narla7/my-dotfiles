@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reckoner / Hyprland shell</title>
+<meta name="description" content="A Quickshell desktop for Hyprland. Eleven panels, one Lua config, Arch Linux.">
+<meta name="theme-color" content="#121110">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reckoner / Hyprland shell">
+<meta property="og:description" content="Eleven panels. One Lua config. Arch Linux.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:site_name" content="Reckoner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reckoner / Hyprland shell">
+<meta name="twitter:description" content="Eleven panels. One Lua config. Arch Linux.">
+<meta name="twitter:image" content="assets/og.png">
+<link rel="icon" href="assets/arch.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/JetBrainsMono-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/screens/media.webp" as="image" type="image/webp">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="matrix-rain" id="matrix-rain" aria-hidden="true"></canvas>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arch" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M11.39.605C10.376 3.092 9.764 4.72 8.635 7.132c.693.734 1.543 1.589 2.923 2.554-1.484-.61-2.496-1.224-3.252-1.86C6.86 10.842 4.596 15.138 0 23.395c3.612-2.085 6.412-3.37 9.021-3.862a6.61 6.61 0 01-.171-1.547l.003-.115c.058-2.315 1.261-4.095 2.687-3.973 1.426.12 2.534 2.096 2.478 4.409a6.52 6.52 0 01-.146 1.243c2.58.505 5.352 1.787 8.914 3.844-.702-1.293-1.33-2.459-1.929-3.57-.943-.73-1.926-1.682-3.933-2.713 1.38.359 2.367.772 3.137 1.234-6.09-11.334-6.582-12.84-8.67-17.74z"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Reckoner home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-arch"/></svg>
+      <span class="brand-name">reckoner</span>
+      <span class="badge">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#screens">Panels</a>
+      <a href="#shell">Shell</a>
+      <a href="#install">Install</a>
+      <a class="nav-out" href="https://github.com/Narla7/my-dotfiles" target="_blank" rel="noreferrer">GitHub&nbsp;↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Arch Linux <i>/</i> Hyprland <i>/</i> Quickshell</p>
+
+      <div class="hero-grid">
+        <div class="hero-copy" data-reveal>
+          <h1 class="glitch-text">Reckoner</h1>
+          <p class="tagline">The only shell that truly <br>gets out of your way.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#screens"><span>View panels</span><span aria-hidden="true">↘</span></a>
+            <a class="btn" href="#install"><span>Install</span><span aria-hidden="true">→</span></a>
+          </div>
+          <p class="release-note"><span class="dot" aria-hidden="true"></span>v1.0.0 / stable</p>
+        </div>
+
+        <aside class="hero-facts" aria-label="Project facts" data-reveal>
+          <p class="facts-title">System spec</p>
+          <dl>
+            <div><dt>compositor</dt><dd>Hyprland 0.57</dd></div>
+            <div><dt>shell</dt><dd>Quickshell</dd></div>
+            <div><dt>config</dt><dd>Lua</dd></div>
+            <div><dt>license</dt><dd>MIT</dd></div>
+          </dl>
+          <a class="facts-link" href="https://github.com/Narla7/my-dotfiles" target="_blank" rel="noreferrer">Source&nbsp;↗</a>
+        </aside>
+      </div>
+
+      <figure class="hero-figure desktop-figure" data-reveal>
+        <div class="figure-bar" aria-hidden="true">
+          <span><b>▴</b> reckoner</span>
+          <span>MprisPanel.qml</span>
+          <span>1920 × 1080</span>
+        </div>
+        <div class="screenshot-shell">
+          <a href="assets/screens/media.webp" target="_blank" rel="noreferrer" aria-label="Open the media panel screenshot full size">
+            <img src="assets/screens/media.webp" alt="Reckoner desktop with the media panel open beside the rockman wallpaper" width="1600" height="900" fetchpriority="high" decoding="async">
+          </a>
+        </div>
+        <figcaption><span><b>05</b> / media</span><span>Actual session&nbsp;↗</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="screens">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="kicker"><span>01</span> / panels</p>
+          <h2 class="glitch-text">Every panel.</h2>
+        </div>
+        <p class="section-lede">11 views. One shell. <br>Real screenshots.</p>
+      </div>
+
+      <div class="gallery" data-reveal>
+        <div class="panel-index">
+          <div class="tabs-head" aria-hidden="true"><span>Panel index</span><span>↑ ↓</span></div>
+          <div class="tabs" role="tablist" aria-label="Shell panels" aria-orientation="vertical">
+            <button class="tab" id="tab-app-launcher" role="tab" aria-selected="true" aria-controls="screen-panel" tabindex="0"
+              data-src="assets/screens/app-launcher.webp" data-file="Launcher.qml"
+              data-name="App launcher" data-desc="Search. Favourites. Super + Space."
+              data-alt="Reckoner app launcher panel over the desktop, with a search field and application rows">
+              <span class="tab-num">01</span><span class="tab-label">App launcher</span>
+            </button>
+            <button class="tab" id="tab-notifications" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/notifications.webp" data-file="NotificationCenter.qml"
+              data-name="Notifications" data-desc="History. Dismiss. Clear."
+              data-alt="Reckoner notification history panel with screenshot and VPN notifications">
+              <span class="tab-num">02</span><span class="tab-label">Notifications</span>
+            </button>
+            <button class="tab" id="tab-clipboard" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/clipboard.webp" data-file="Clipboard.qml"
+              data-name="Clipboard" data-desc="Text and images. Delete or clear."
+              data-alt="Reckoner clipboard history panel with image and text entries">
+              <span class="tab-num">03</span><span class="tab-label">Clipboard</span>
+            </button>
+            <button class="tab" id="tab-calendar" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/calendar.webp" data-file="Calendar.qml"
+              data-name="Calendar" data-desc="Month view. Arrow-key navigation."
+              data-alt="Reckoner calendar panel showing November 2026 with today outlined">
+              <span class="tab-num">04</span><span class="tab-label">Calendar</span>
+            </button>
+            <button class="tab" id="tab-media" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/media.webp" data-file="MprisPanel.qml"
+              data-name="Media" data-desc="MPRIS. Artwork. Transport."
+              data-alt="Reckoner media panel with In Rainbows cover art and transport controls">
+              <span class="tab-num">05</span><span class="tab-label">Media</span>
+            </button>
+            <button class="tab" id="tab-focus" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/focus.webp" data-file="FlowstatePanel.qml"
+              data-name="Focus session" data-desc="25 minutes. Pause or stop."
+              data-alt="Reckoner focus session panel with a 24:57 countdown, stop and pause controls">
+              <span class="tab-num">06</span><span class="tab-label">Focus session</span>
+            </button>
+            <button class="tab" id="tab-audio" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/audio.webp" data-file="AudioPanel.qml"
+              data-name="Audio" data-desc="Devices. Volume. Per-app streams."
+              data-alt="Reckoner audio panel with output and input device lists">
+              <span class="tab-num">07</span><span class="tab-label">Audio</span>
+            </button>
+            <button class="tab" id="tab-wifi" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/wifi.webp" data-file="WifiPanel.qml"
+              data-name="Wi-Fi" data-desc="Networks. Signal. Connect."
+              data-alt="Reckoner Wi-Fi panel with signal strength and redacted network names">
+              <span class="tab-num">08</span><span class="tab-label">Wi-Fi</span>
+            </button>
+            <button class="tab" id="tab-emoji" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/emoji.webp" data-file="EmojiPicker.qml"
+              data-name="Emoji" data-desc="Search. Preview. Copy."
+              data-alt="Reckoner emoji picker panel with a search field and a grid of emoji">
+              <span class="tab-num">09</span><span class="tab-label">Emoji</span>
+            </button>
+            <button class="tab" id="tab-system-monitor" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/system-monitor.webp" data-file="SystemMonitor.qml"
+              data-name="System monitor" data-desc="CPU. RAM. Disk. Temperature."
+              data-alt="Reckoner system monitor panel with CPU, memory, disk, and temperature rings">
+              <span class="tab-num">10</span><span class="tab-label">System monitor</span>
+            </button>
+            <button class="tab" id="tab-power-menu" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/power-menu.webp" data-file="SystemMenu.qml"
+              data-name="Power menu" data-desc="Logout. Reboot. Suspend. Power off."
+              data-alt="Reckoner system panel with logout, reboot, power off, and suspend options">
+              <span class="tab-num">11</span><span class="tab-label">Power menu</span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="viewer" id="screen-panel" role="tabpanel" aria-labelledby="tab-app-launcher">
+          <div class="viewer-top" aria-hidden="true">
+            <span id="screen-file">Launcher.qml</span>
+            <span><b id="screen-index">01</b> / 11</span>
+          </div>
+          <div class="viewer-screen">
+            <a class="viewer-link" id="screen-link" href="assets/screens/app-launcher.webp" target="_blank" rel="noreferrer" aria-label="Open the App launcher screenshot full size">
+              <img id="screen-image" src="assets/screens/app-launcher.webp"
+                alt="Reckoner app launcher panel over the desktop, with a search field and application rows"
+                width="1600" height="900" decoding="async">
+            </a>
+          </div>
+          <figcaption class="viewer-caption">
+            <div>
+              <p class="viewer-name" id="screen-name">App launcher</p>
+              <p class="viewer-desc" id="screen-desc">Search. Favourites. Super + Space.</p>
+            </div>
+            <a class="viewer-open" id="screen-open" href="assets/screens/app-launcher.webp" target="_blank" rel="noreferrer">Open&nbsp;↗</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="gallery-note">Personal data redacted.</p>
+    </div>
+  </section>
+
+  <section class="section" id="shell">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="kicker"><span>02</span> / shell</p>
+          <h2 class="glitch-text">Small. Readable. Yours.</h2>
+        </div>
+        <p class="section-lede">Plain files. <br>No launcher daemon.</p>
+      </div>
+
+      <div class="details" data-reveal>
+        <article>
+          <h3>Hyprland, in Lua</h3>
+          <p>One file. Five workspaces. Every bind.</p>
+        </article>
+        <article>
+          <h3>Quickshell, one frame</h3>
+          <p>One bar. Eleven panels. Two palettes.</p>
+        </article>
+        <article>
+          <h3>Arch, no AUR</h3>
+          <p>Official repos. Nothing else.</p>
+        </article>
+      </div>
+
+      <div class="keys-block" data-reveal>
+        <div class="keys-head">
+          <h3>Keybinds</h3>
+          <p>SUPER + everything</p>
+        </div>
+        <div class="keys-grid">
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>SPACE</kbd></span><span>launcher</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>RETURN</kbd></span><span>kitty</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>ESC</kbd></span><span>system menu</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>E</kbd></span><span>emoji</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>C</kbd></span><span>clipboard</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>M</kbd></span><span>calendar</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>SHIFT</kbd><b>+</b><kbd>M</kbd></span><span>media</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>W</kbd></span><span>wifi</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>A</kbd></span><span>audio</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>L</kbd></span><span>focus</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>R</kbd></span><span>system monitor</span></div>
+          <div class="key-row"><span class="keys"><kbd>PRINT</kbd></span><span>screenshot</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>1…5</kbd></span><span>workspace</span></div>
+          <div class="key-row"><span class="keys"><kbd>SUPER</kbd><b>+</b><kbd>S</kbd></span><span>scratchpad</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="btop">
+    <div class="wrap">
+      <div class="section-head compact" data-reveal>
+        <div>
+          <p class="kicker"><span>03</span> / btop</p>
+          <h2 class="glitch-text">Maximum larp.</h2>
+        </div>
+        <p class="section-lede">btop++ / full desktop</p>
+      </div>
+      <figure class="full-figure desktop-figure" data-reveal>
+        <div class="figure-bar" aria-hidden="true">
+          <span><b>▴</b> reckoner</span>
+          <span>btop.conf</span>
+          <span>1920 × 1080</span>
+        </div>
+        <div class="screenshot-shell">
+          <a href="assets/screens/btop.webp" target="_blank" rel="noreferrer" aria-label="Open the btop screenshot full size">
+            <img src="assets/screens/btop.webp" alt="btop++ open across the Reckoner desktop, with the shell bar visible at the top" width="1600" height="900" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <figcaption><span><b>03</b> / btop++</span><span>Actual session&nbsp;↗</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="kicker"><span>04</span> / install</p>
+          <h2 class="glitch-text">Take it for a spin.</h2>
+        </div>
+        <p class="section-lede">Arch Linux. <br>Official repos only.</p>
+      </div>
+
+      <div class="install-grid" data-reveal>
+        <article class="install-block">
+          <header><h3>Use the dotfiles</h3><span class="tag">v1.0.0</span></header>
+          <p>Preview first. Existing configs are backed up.</p>
+          <div class="code">
+            <div class="code-head">
+              <span>~/my-dotfiles</span>
+              <button class="copy" type="button" data-copy="git clone https://github.com/Narla7/my-dotfiles.git&#10;cd my-dotfiles&#10;./install.sh --dry-run&#10;./install.sh" aria-label="Copy install commands">copy</button>
+            </div>
+<pre><span class="p">$</span> git clone \
+    https://github.com/Narla7/my-dotfiles.git
+<span class="p">$</span> cd my-dotfiles
+<span class="p">$</span> ./install.sh <span class="c">--dry-run</span>
+<span class="p">$</span> ./install.sh</pre>
+          </div>
+          <p class="note">Run as your user. sudo handles packages.</p>
+        </article>
+
+        <aside class="os-soon">
+          <p class="kicker">Reckoner OS</p>
+          <p class="soon">Soon<span class="blink" aria-hidden="true">_</span></p>
+          <p>Help test and package it.</p>
+          <a class="contribute" href="https://github.com/Narla7/my-dotfiles/issues" target="_blank" rel="noreferrer">Get involved&nbsp;↗</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#i-arch"/></svg><span class="brand-name">reckoner</span><span class="badge">v1.0.0</span></a>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/Narla7/my-dotfiles" target="_blank" rel="noreferrer">GitHub&nbsp;↗</a>
+      <a href="https://github.com/Narla7/my-dotfiles/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT&nbsp;↗</a>
+      <a href="#top">Top&nbsp;↑</a>
+    </nav>
+    <p class="footer-meta"><span>Hyprland + Quickshell</span><span>© <span id="year">2026</span> Narla</span></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

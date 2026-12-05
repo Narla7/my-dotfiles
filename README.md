@@ -9,7 +9,7 @@ Here is the youtube Video link: https://youtu.be/LRPfbdlwcIs?si=jAXinFnIYocbr1lF
 ## Included
 
 - **Hyprland** — Lua config, Dwindle tiling, keybinds, window rules, media keys
-- **Quickshell** — gruvbox bar, right-edge panels (launcher, system menu, clipboard, calendar, wifi, audio, notifications, media), wallpaper
+- **Quickshell** — gruvbox bar, right-edge panels (launcher, system menu, clipboard, calendar, wifi, audio, notifications, media, wallpaper switcher), wallpaper
 - **Kitty** — Gruvbox Material theme, 25% transparency, transparent TUI backgrounds
 - **btop** — Gruvbox config for terminal resource monitoring
 - **Starship** — gruvbox prompt (works in any shell; fish setup below)
@@ -59,13 +59,46 @@ or zsh / bash: `eval "$(starship init zsh)"` / `eval "$(starship init bash)"`.
 - `SUPER + RETURN` — Kitty
 - `SUPER + SPACE` — toggle the Quickshell app launcher (`Ctrl + F` inside pins/unpins the selected app)
 - `SUPER + ESCAPE` — toggle the Quickshell system menu
-- `SUPER + SHIFT + C` — OpenCode CLI in Kitty
-- `SUPER + SHIFT + Z` — Zed
+- `SUPER + E` — emoji picker
+- `SUPER + C` — clipboard history
+- `SUPER + M` — calendar, `SUPER + N` — notifications, `SUPER + W` — wifi, `SUPER + A` — audio
 - `SUPER + 1..5` — switch workspace
 - `SUPER + SHIFT + 1..5` — move window to workspace
 - `PRINT` — toggle screenshot region selector
 - `SUPER + .` — dismiss all notifications
 
+Application launchers (browser, editor, files, music) are deliberately not
+bound out of the box. Add your own in `~/.config/hypr/hyprland.lua`.
+
+## Reckoner OS (alpha)
+
+`making.sh` is a full-disk installer that runs from the Arch live ISO and ends
+in a bootable Reckoner OS system: UEFI, systemd-boot, 2 GiB ESP + ext4 root,
+one user, NetworkManager, `ly`, fish, Hyprland and Quickshell.
+
+```bash
+./making.sh --dry-run   # preview the plan, change nothing
+sudo ./making.sh        # from the Arch live ISO (already root)
+```
+
+To build the live ISO:
+
+```bash
+sudo pacman -S --needed archiso qemu-full edk2-ovmf
+sudo mkarchiso -v -w /var/tmp/reckoner-work -o out/ archiso/reckoner
+```
+
+The ISO autostarts the installer on tty1 (`reckoner-install` to run it again).
+It is an **alpha**: test in a disposable VM, not on a disk you care about.
+
+## Website
+
+The landing page lives in `website/` — static HTML/CSS/JS, no build step:
+
+```bash
+python3 -m http.server -d website 8000
+```
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

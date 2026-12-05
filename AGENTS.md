@@ -30,6 +30,10 @@ Verify by syncing to `~/.config` and exercising the running Wayland session.
 - **Desktop:** `improvements.txt`, Quickshell, Hyprland behaviour.
 - **Distribution:** `docs/PLAN.md` (authoritative), `docs/PROGRESS.md`,
   `docs/AUDIT.md`, `docs/DECISIONS.md`.
+- `making.sh` is the single-file full-disk installer (Arch live ISO → Reckoner
+  OS). `archiso/reckoner` is the UEFI-only live ISO profile, derived from
+  `releng`; `reckoner-install` autostarts on tty1. Build with
+  `sudo mkarchiso -v -w /var/tmp/reckoner-work -o out/ archiso/reckoner`.
 
 `docs/PLAN.md` is the distro contract: preserve the desktop and the existing
 installer, inspect before changing, no destructive host operations, test in a VM,
@@ -58,7 +62,7 @@ and mark unverified work as unverified.
   function on `bar`, and a keybind. `Calendar.qml` follows the same plumbing.
 - `shell.qml` IPC target `bar`: `wifi`, `audio`, `close`, `clipboard`, `emoji`,
   `calendar`, `launcher`, `system`, `notifications`, `mpris`, `flowstate`,
-  `sysmon`; target `notifications`: `dismiss`, `dismissAll`.
+  `sysmon`, `wallpaper`; target `notifications`: `dismiss`, `dismissAll`.
 - Every text input uses `TypingFeedback.qml` (transparent `TextInput` + overlay;
   `masked: true` for passwords). Requires `qt6-multimedia`.
 - `flowstate.sh` writes `~/.local/state/flowstate/bar` as `phase seconds [paused]`;

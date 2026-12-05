@@ -1,0 +1,10 @@
+
+  Reckoner OS — alpha live image
+
+  This medium erases a disk and installs Reckoner OS. Have a backup.
+  Ethernet and most Wi-Fi come up automatically; use iwctl if you need Wi-Fi.
+
+  Manual start:  reckoner-install
+  Preview only:  reckoner-install --dry-run
+  Shell:         Ctrl+C
+

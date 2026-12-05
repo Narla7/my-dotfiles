@@ -231,10 +231,11 @@ if [ "${#missbin[@]}" -gt 0 ]; then
     fi
 fi
 
-# Keybinds that launch optional personal apps; absence is not fatal.
+# Optional personal apps are deliberately not installed by Reckoner. Absence is
+# not fatal; the user installs and binds what they want.
 for app in zen-browser nautilus obsidian spotify zeditor opencode; do
     command -v "$app" >/dev/null 2>&1 ||
-        warn "keybind app '$app' is not installed (optional — install it manually if wanted)"
+        warn "optional app '$app' is not installed (install it manually if wanted)"
 done
 
 # The shell runs its own NotificationServer; a second daemon breaks it.

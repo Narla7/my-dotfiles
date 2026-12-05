@@ -83,3 +83,91 @@ Status: decided
 UEFI only, single disk, ext4, systemd-boot, one user, NetworkManager, `ly`, fish,
 starship, Hyprland, Quickshell. No BIOS, LUKS, LVM, btrfs, RAID, offline install,
 other compositors, or plymouth splash.
+
+## D9 — The distro installer is one file: `making.sh`
+
+Date: 2026-11-29
+Status: decided
+
+The earlier `installer/{helpers,phases}/` sketch is dropped for v0. `making.sh`
+is a single interactive bash script: preflight, answers, partition, pacstrap,
+chroot setup, clone, `install.sh`, systemd-boot, verify. No `archinstall`, no
+Python orchestrator, no gum/jq dependency, no ISO profile yet. `install.sh`
+stays the single entrypoint for dotfiles on an existing machine.
+
+## D10 — Full-disk layout: Omarchy geometry, ext4 root
+
+Date: 2026-11-29
+Status: decided
+
+`making.sh` uses the Omarchy full-disk geometry (1 MiB alignment, 2 GiB FAT32
+ESP at `/boot`, remainder for root) but keeps D8's ext4 root. No btrfs
+subvolumes, no LUKS, no swap partition, no swapfile, no zram in v0.
+Bootloader is systemd-boot, not Omarchy's Limine. Sources: `omarchy-iso`
+`8513a2c` (`configs/airootfs/root/configurator`), attribution in `NOTICE`.
+
+## D11 — No optional applications, no application keybinds
+
+Date: 2026-11-29
+Status: decided
+
+`zen-browser`, `nautilus`, `obsidian`, `spotify`, `zeditor` and `opencode` are
+not installed by `making.sh` or `install.sh`; the user installs what they want.
+Their `hyprland.lua` binds were removed so a fresh Reckoner install ships only
+Quickshell IPC binds plus core window/workspace/media controls. `install.sh`
+still warns when those apps are missing. A keybind-creator script is planned
+for user-local app binds.
+
+## D12 — `install.sh` runs in the target chroot, not the live root
+
+Date: 2026-11-29
+Status: decided
+
+`making.sh` clones `https://github.com/Narla7/my-dotfiles.git` and runs
+`install.sh` inside `arch-chroot` as the new user before the reboot. Running it
+in the live shell would write to the ISO overlay and lose the desktop on
+reboot. `install.sh` calls `sync.sh`; that is required, not optional, because
+it is what installs the Quickshell/Hyprland config. On a fresh target there is
+nothing to overwrite; on an existing machine `install.sh` backs up first.
+`tzdata` was added to `packages/system.packages` because `base` does not pull
+it in and `/etc/localtime` needs it.
+
+## D13 — archiso profile is releng plus Reckoner, UEFI only
+
+Date: 2026-11-29
+Status: decided
+
+`archiso/reckoner` is copied from the installed `releng` profile (archiso 92-1),
+not written from memory. For the alpha it keeps the full releng package set and
+appends `packages/system.packages` + `packages/runtime.packages`, so the live
+environment is the familiar Arch rescue environment plus the Reckoner payload.
+That makes the ISO larger than necessary; trimming is post-alpha work.
+`bootmodes=('uefi.systemd-boot')` only. `reckoner-install` autostarts on tty1
+and reads the payload from `/usr/local/share/reckoner` (`RECKONER_SRC`), so no
+network clone is needed to start, though packages still download.
+`making.sh` probes the network over HTTPS instead of ICMP because QEMU user
+networking cannot ping.
+
+## D14 — Wallpaper switcher stays in-shell; no `swww`/`hyprpaper`
+
+Date: 2026-12-05
+Status: decided
+
+The wallpaper is a Quickshell `PanelWindow` on `WlrLayer.Background`
+(`quickshell/Wallpaper.qml`), not a compositor wallpaper daemon. A switcher
+built on `swww` or `hyprpaper` would add a package and a second background
+surface fighting the existing one, so the switcher is a normal right-edge
+panel that only changes the image source.
+
+- Images are read from `${XDG_CONFIG_HOME:-~/.config}/quickshell/wallpapers`
+  only. That is the synced copy of `quickshell/wallpapers/`; `sync.sh` never
+  deletes live-only files, so personal images added there survive sync.
+- The chosen absolute path is persisted at
+  `${XDG_STATE_HOME:-~/.local/state}/narla-shell/wallpaper`, the same state
+  root the launcher already uses. With no saved choice the old behaviour is
+  kept: `~/Downloads/rockman.png`, then the bundled `wallpapers/rockman.png`.
+- Keybind is `mod+SHIFT+W` (next to `mod+W` for wifi). Applying an image closes
+  the panel; there is no random/shuffle action.
+- Only png/jpg/jpeg are listed. WebP would need `qt6-imageformats` in the
+  runtime manifest; it is installed on the dev host but not declared, so it is
+  deliberately not advertised yet.

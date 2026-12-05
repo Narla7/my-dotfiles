@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Launch the Reckoner OS installer from the live ISO payload.
+set -euo pipefail
+export RECKONER_SRC=/usr/local/share/reckoner
+exec bash /usr/local/share/reckoner/making.sh "$@"

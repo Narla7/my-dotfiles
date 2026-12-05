@@ -19,3 +19,6 @@ scripts/agents-link.sh
 out/
 *.iso
 
+
+# Wrangler local cache (Cloudflare account state)
+.wrangler/

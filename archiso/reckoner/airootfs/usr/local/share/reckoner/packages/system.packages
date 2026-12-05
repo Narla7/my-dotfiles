@@ -1,0 +1,24 @@
+# Base system packages for the installed distro (not the dotfiles installer and
+# not the live ISO). Official repos only.
+# One package per line; comments and blank lines are ignored.
+
+base
+linux
+linux-firmware
+sudo
+systemd
+networkmanager
+ly
+tzdata
+
+# filesystems / boot
+dosfstools
+e2fsprogs
+efibootmgr
+
+# basic command-line tools
+git
+nano
+vim
+curl
+wget
