@@ -26,6 +26,9 @@ ShellRoot {
     // incremented by Notifications.qml on each notification, cleared by the bell
     property int unreadNotifications: 0
 
+    // bumped by hyprland on Caps Lock so the bar refreshes the indicator at once
+    property int capsTick: 0
+
     readonly property bool sidePanelOpen: calendarOpen || clipboardOpen || emojiOpen || launcherOpen || systemMenuOpen || notificationCenterOpen || mprisOpen || wifiOpen || audioOpen || flowstateOpen || sysmonOpen || wallpaperOpen
 
     function closeAllBut(which) {
@@ -235,6 +238,10 @@ ShellRoot {
 
         function togglebar() {
             root.toggleBarBackground();
+        }
+
+        function caps() {
+            root.capsTick++;
         }
 
         function close() {

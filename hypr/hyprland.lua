@@ -198,6 +198,10 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAUL
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 
+-- Caps Lock: let the key behave normally, but nudge the bar so its indicator
+-- updates instantly instead of on the next fallback poll.
+hl.bind("Caps_Lock", function() hl.exec_cmd("qs ipc call bar caps") end, { non_consuming = true })
+
 -- screenshot / brightness
 hl.bind("PRINT", hl.dsp.exec_cmd("bash \"" .. configHome .. "/hypr/toggle-screenshot.sh\""))
 hl.bind(mod .. "period", hl.dsp.exec_cmd("qs ipc call notifications dismissAll"))

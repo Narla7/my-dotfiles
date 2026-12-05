@@ -33,6 +33,9 @@ PanelWindow {
     property real ramAvailKb: 0
     property int ramPercent: 0
 
+    // caps lock state, read from the main keyboard via hyprctl
+    property bool capsLock: false
+
     // flowstate focus timer, written by ~/.config/hypr/flowstate.sh
     property string flowPhase: "idle"
     property int flowSeconds: 0
@@ -126,6 +129,7 @@ PanelWindow {
 
     Component.onCompleted: {
         refreshWifi();
+        capsProbe.running = true;
         volProbe.running = true;
         ramProbe.running = true;
         pickMediaPlayer();
@@ -147,6 +151,37 @@ PanelWindow {
                 bar.flowPaused = p[2] === "paused";
             }
         }
+    }
+
+    // ---------------------------------------------------------------- caps lock
+    Process {
+        id: capsProbe
+        command: ["hyprctl", "devices", "-j"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    var kbs = JSON.parse(text).keyboards || [];
+                    var main = kbs.find(k => k.main) || kbs[0];
+                    bar.capsLock = !!(main && main.capsLock);
+                } catch (e) {
+                    bar.capsLock = false;
+                }
+            }
+        }
+    }
+
+    // instant refresh when hyprland sees the Caps Lock key; the timer is a
+    // slow fallback in case a press is missed
+    Connections {
+        target: bar.shell
+        function onCapsTickChanged() { capsProbe.running = true }
+    }
+
+    Timer {
+        interval: 5000
+        running: true
+        repeat: true
+        onTriggered: capsProbe.running = true
     }
 
     Timer {
@@ -472,6 +507,22 @@ PanelWindow {
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             spacing: 12
+
+            // caps lock indicator: fixed width so the bar does not jump
+            Item {
+                width: 14
+                height: 19
+
+                Text {
+                    anchors.centerIn: parent
+                    visible: bar.capsLock
+                    text: "⇪"
+                    color: bar.pal.accent
+                    font.family: bar.pal.font
+                    font.pixelSize: 12
+                    font.bold: true
+                }
+            }
 
             // ---- flowstate: click open/close, middle pause/resume, right stop ----
             Rectangle {
