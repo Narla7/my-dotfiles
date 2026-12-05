@@ -22,7 +22,7 @@ assets/
   fonts/          JetBrains Mono woff2 (OFL, see OFL.txt)
 ```
 
-The gallery is a tabbed viewer, not a recreated shell. It shows all eleven
+The gallery is a tabbed viewer, not a recreated shell. It shows all twelve
 panels from the real 1920×1080 screenshots, cleaned and downscaled:
 
 - The OpenCode window is removed by compositing the clean desktop from the

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reckoner / Hyprland shell</title>
-<meta name="description" content="A Quickshell desktop for Hyprland. Eleven panels, one Lua config, Arch Linux.">
+<meta name="description" content="A Quickshell desktop for Hyprland. Twelve panels, one Lua config, Arch Linux.">
 <meta name="theme-color" content="#121110">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Reckoner / Hyprland shell">
-<meta property="og:description" content="Eleven panels. One Lua config. Arch Linux.">
+<meta property="og:description" content="Twelve panels. One Lua config. Arch Linux.">
 <meta property="og:image" content="assets/og.png">
 <meta property="og:site_name" content="Reckoner">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Reckoner / Hyprland shell">
-<meta name="twitter:description" content="Eleven panels. One Lua config. Arch Linux.">
+<meta name="twitter:description" content="Twelve panels. One Lua config. Arch Linux.">
 <meta name="twitter:image" content="assets/og.png">
 <link rel="icon" href="assets/arch.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -101,7 +101,7 @@
           <p class="kicker"><span>01</span> / panels</p>
           <h2 class="glitch-text">Every panel.</h2>
         </div>
-        <p class="section-lede">11 views. One shell. <br>Real screenshots.</p>
+        <p class="section-lede">12 views. One shell. <br>Real screenshots.</p>
       </div>
 
       <div class="gallery" data-reveal>
@@ -174,13 +174,19 @@
               data-alt="Reckoner system panel with logout, reboot, power off, and suspend options">
               <span class="tab-num">11</span><span class="tab-label">Power menu</span>
             </button>
+            <button class="tab" id="tab-wallpaper" role="tab" aria-selected="false" aria-controls="screen-panel" tabindex="-1"
+              data-src="assets/screens/wallpaper.webp" data-file="WallpaperSwitcher.qml"
+              data-name="Wallpaper" data-desc="Thumbnails. Enter applies. Super + Shift + W."
+              data-alt="Reckoner wallpaper switcher panel with a grid of wallpaper thumbnails and rockman selected">
+              <span class="tab-num">12</span><span class="tab-label">Wallpaper</span>
+            </button>
           </div>
         </div>
 
         <figure class="viewer" id="screen-panel" role="tabpanel" aria-labelledby="tab-app-launcher">
           <div class="viewer-top" aria-hidden="true">
             <span id="screen-file">Launcher.qml</span>
-            <span><b id="screen-index">01</b> / 11</span>
+            <span><b id="screen-index">01</b> / 12</span>
           </div>
           <div class="viewer-screen">
             <a class="viewer-link" id="screen-link" href="assets/screens/app-launcher.webp" target="_blank" rel="noreferrer" aria-label="Open the App launcher screenshot full size">
@@ -220,7 +226,7 @@
         </article>
         <article>
           <h3>Quickshell, one frame</h3>
-          <p>One bar. Eleven panels. Two palettes.</p>
+          <p>One bar. Twelve panels. Two palettes.</p>
         </article>
         <article>
           <h3>Arch, no AUR</h3>
