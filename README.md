@@ -12,6 +12,7 @@ Here is the youtube Video link: https://youtu.be/LRPfbdlwcIs?si=jAXinFnIYocbr1lF
 - **Quickshell** — gruvbox bar, right-edge panels (launcher, system menu, clipboard, calendar, wifi, audio, notifications, media, wallpaper switcher), wallpaper
 - **Kitty** — Gruvbox Material theme, 25% transparency, transparent TUI backgrounds
 - **btop** — Gruvbox config for terminal resource monitoring
+- **fastfetch** — mascot ASCII logo (custom half-block render) and system info
 - **Starship** — gruvbox prompt (works in any shell; fish setup below)
 
 ## Layout
@@ -22,6 +23,7 @@ quickshell/ Bar, right-edge panels, launcher, and theme
 kitty/      Kitty config and theme
 starship/   Starship prompt config
 btop/       btop config
+fastfetch/  fastfetch config and ASCII mascot
 systemd/    cliphist clipboard-history user service
 ```
 

@@ -23,7 +23,7 @@ Verify by syncing to `~/.config` and exercising the running Wayland session.
 | `archiso/`, `packages.x86_64`, boot entries | `archiso-build` |
 | anything adapted from Omarchy | `omarchy-port` |
 | ISO or install verification in QEMU | `vm-boot-test` |
-| any edit in `hypr/ quickshell/ kitty/ starship/ btop/` | `rice-sync-verify` before claiming done |
+| any edit in `hypr/ quickshell/ kitty/ starship/ btop/ fastfetch/` | `rice-sync-verify` before claiming done |
 
 ## Two threads
 
@@ -42,7 +42,8 @@ and mark unverified work as unverified.
 ## Repo is the source of truth — always sync
 
 - After any edit run `./sync.sh` (preview with `--dry-run`). It mirrors `hypr/`,
-  `quickshell/`, `kitty/`, `starship/`, `btop/` into `${XDG_CONFIG_HOME:-$HOME/.config}`.
+  `quickshell/`, `kitty/`, `starship/`, `btop/`, `fastfetch/` into
+  `${XDG_CONFIG_HOME:-$HOME/.config}`.
 - `sync.sh` overwrites files but never deletes live-only extras. It excludes
   `*.bak*`, `*.log`, `*.swp`, `*~`, `emoji-favorites.txt`.
 - Scripts and QML invoke `~/.config/hypr/*.sh` by absolute path, so the live copy

@@ -37,6 +37,14 @@ Status: decided, verified
 `fastfetch` is available in `extra` and satisfies the intent. `hyfetch` exists if
 the cow is required. This is a substitution, not a silent removal.
 
+The logo is a checked-in ASCII file (`fastfetch/ascii.txt`, `logo.type: file`),
+not an image backend: no chafa/kitty-graphics dependency, and it renders the same
+in a tty, kitty, and over ssh. It is a truecolour half-block render of the user's
+mascot (`scripts/render-fetch-mascot.py`), so the disc keeps the source colours
+and the terminal background does not show through the logo. `--logo-type file`
+passes embedded SGR escapes through. The GPU module is a hard-coded `custom` row
+(`Integrated Graphics`) per user request; restore `"gpu"` for real detection.
+
 ## D4 — Two package manifests
 
 Date: 2026-11-28

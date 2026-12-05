@@ -66,6 +66,7 @@ unproven claim is not.
 | P4.3 | Fonts render | OPEN | — | — |
 | P4.4 | No duplicate shell instances | OPEN | — | — |
 | P4.5 | fish + starship work at login | OPEN | — | — |
+| P4.6 | fastfetch mascot logo (replaces distro logo) | done | `scripts/render-fetch-mascot.py` → `fastfetch/ascii.txt` (40x20, exactly two colours `99,145,99`/`26,26,26`, hard edges; Arch logo 39x19); regen `cmp` identical; `./sync.sh`; `diff -r fastfetch ~/.config/fastfetch` clean; `fastfetch` exit 0 | 2026-12-05 |
 
 ## Phase 5 — applications
 
