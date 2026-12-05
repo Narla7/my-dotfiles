@@ -4,7 +4,22 @@ A complete desktop shell built with Quickshell, made for Hyprland.
 
 > The only shell that truly gets out of your way.
 
+**Website:** <https://reckonershell.pages.dev>
+
 Here is the youtube Video link: https://youtu.be/LRPfbdlwcIs?si=jAXinFnIYocbr1lF
+
+## Screenshots
+
+![Reckoner desktop with the media panel open beside the rockman wallpaper](https://reckonershell.pages.dev/assets/screens/media.webp)
+
+| | |
+|---|---|
+| **App launcher** — search, favourites, `SUPER + SPACE`<br>![App launcher panel](https://reckonershell.pages.dev/assets/screens/app-launcher.webp) | **Notifications** — history, dismiss, clear<br>![Notification history panel](https://reckonershell.pages.dev/assets/screens/notifications.webp) |
+| **Clipboard** — text and images, delete or clear<br>![Clipboard history panel](https://reckonershell.pages.dev/assets/screens/clipboard.webp) | **Calendar** — month view, arrow-key navigation<br>![Calendar panel](https://reckonershell.pages.dev/assets/screens/calendar.webp) |
+| **Focus session** — 25 minutes, pause or stop<br>![Focus session panel](https://reckonershell.pages.dev/assets/screens/focus.webp) | **Audio** — devices, volume, per-app streams<br>![Audio panel](https://reckonershell.pages.dev/assets/screens/audio.webp) |
+| **Wi-Fi** — networks, signal, connect<br>![Wi-Fi panel](https://reckonershell.pages.dev/assets/screens/wifi.webp) | **Emoji** — search, preview, copy<br>![Emoji picker panel](https://reckonershell.pages.dev/assets/screens/emoji.webp) |
+| **System monitor** — CPU, RAM, disk, temperature<br>![System monitor panel](https://reckonershell.pages.dev/assets/screens/system-monitor.webp) | **Power menu** — logout, reboot, suspend, power off<br>![System menu panel](https://reckonershell.pages.dev/assets/screens/power-menu.webp) |
+| **Wallpaper** — thumbnails, `Enter` applies<br>![Wallpaper switcher panel](https://reckonershell.pages.dev/assets/screens/wallpaper.webp) | **btop++** — full desktop<br>![btop++ across the Reckoner desktop](https://reckonershell.pages.dev/assets/screens/btop.webp) |
 
 ## Included
 
@@ -94,6 +109,8 @@ The ISO autostarts the installer on tty1 (`reckoner-install` to run it again).
 It is an **alpha**: test in a disposable VM, not on a disk you care about.
 
 ## Website
+
+Live at <https://reckonershell.pages.dev>. All screenshots above come from the site.
 
 The landing page lives in `website/` — static HTML/CSS/JS, no build step:
 

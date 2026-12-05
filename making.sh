@@ -18,7 +18,7 @@
 
 set -euo pipefail
 
-REPO_URL="${RECKONER_REPO:-https://github.com/Narla7/my-dotfiles.git}"
+REPO_URL="${RECKONER_REPO:-https://github.com/Narla7/Reckoner-Shell.git}"
 TARGET=/mnt
 LOG=/tmp/reckoner-install.log
 DRY_RUN=0

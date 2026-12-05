@@ -3,7 +3,7 @@
 
 iso_name="reckoner"
 iso_label="RECKONER_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
-iso_publisher="Reckoner OS <https://github.com/Narla7/my-dotfiles>"
+iso_publisher="Reckoner OS <https://github.com/Narla7/Reckoner-Shell>"
 iso_application="Reckoner OS Live/Installer (alpha)"
 iso_version="0.1.0-alpha"
 install_dir="arch"

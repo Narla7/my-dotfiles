@@ -131,7 +131,7 @@ for user-local app binds.
 Date: 2026-11-29
 Status: decided
 
-`making.sh` clones `https://github.com/Narla7/my-dotfiles.git` and runs
+`making.sh` clones `https://github.com/Narla7/Reckoner-Shell.git` and runs
 `install.sh` inside `arch-chroot` as the new user before the reboot. Running it
 in the live shell would write to the ISO overlay and lose the desktop on
 reboot. `install.sh` calls `sync.sh`; that is required, not optional, because
