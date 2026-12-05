@@ -52,8 +52,12 @@ PanelWindow {
         stdout: SplitParser {
             onRead: line => {
                 var path = line.trim();
-                if (path.length > 0)
+                if (path.length > 0) {
+                    // a saved choice beats the Downloads/fallback default,
+                    // even if the default errored first (async race)
+                    wallpaper.usingFallback = false;
                     wallpaper.currentPath = path;
+                }
             }
         }
     }
