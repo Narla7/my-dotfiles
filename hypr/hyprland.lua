@@ -127,6 +127,8 @@ hl.window_rule({ match = { class = "^(kitty)$" }, rounding = 0, border_size = 2,
 -- Optional launchers (zen-browser, nautilus, obsidian, spotify, zeditor,
 -- opencode) are deliberately not bound out of the box. Add your own here.
 hl.bind(mod .. "SPACE", hl.dsp.exec_cmd("qs ipc call bar launcher"))
+-- top bar: toggle between transparent (wallpaper visible) and opaque
+hl.bind(mod .. "SHIFT + SPACE", hl.dsp.exec_cmd("qs ipc call bar togglebar"))
 hl.bind(mod .. "RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. "E", hl.dsp.exec_cmd("qs ipc call bar emoji"))
 hl.bind(mod .. "C", hl.dsp.exec_cmd("qs ipc call bar clipboard"))

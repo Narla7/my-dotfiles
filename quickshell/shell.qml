@@ -20,6 +20,9 @@ ShellRoot {
     property bool sysmonOpen: false
     property bool wallpaperOpen: false
 
+    // top bar chrome: false = transparent, true = opaque gruvbox background
+    property bool barOpaque: false
+
     // incremented by Notifications.qml on each notification, cleared by the bell
     property int unreadNotifications: 0
 
@@ -91,6 +94,10 @@ ShellRoot {
 
     function openWallpaper() {
         closeAllBut(wallpaperOpen ? "" : "wallpaper");
+    }
+
+    function toggleBarBackground() {
+        barOpaque = !barOpaque;
     }
 
     Wallpaper {
@@ -224,6 +231,10 @@ ShellRoot {
 
         function wallpaper() {
             root.openWallpaper();
+        }
+
+        function togglebar() {
+            root.toggleBarBackground();
         }
 
         function close() {

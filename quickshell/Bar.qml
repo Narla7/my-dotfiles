@@ -11,6 +11,12 @@ PanelWindow {
     id: bar
 
     property var shell
+
+    // top bar background: transparent shows the wallpaper, opaque paints the
+    // gruvbox card colour. Toggled with SUPER + SHIFT + SPACE through the
+    // `togglebar` IPC call (state lives on the shell root).
+    readonly property bool barOpaque: !!bar.shell && bar.shell.barOpaque
+
     property var wifiDev: null
     property string ssid: ""
     property real signalStrength: 0
@@ -268,6 +274,21 @@ PanelWindow {
     }
 
     // ================================================================ content
+    // Background sits behind the widgets so it never blocks their mouse areas.
+    Rectangle {
+        id: barBackground
+        anchors.fill: parent
+        color: bar.pal.bg
+        opacity: bar.barOpaque ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 150
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
+
     Item {
         id: barContent
         anchors.fill: parent
