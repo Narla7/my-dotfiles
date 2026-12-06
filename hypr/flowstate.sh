@@ -10,6 +10,7 @@
 #   flowstate.sh run        render the clock (used inside the timer window)
 #   flowstate.sh pause      pause/resume the running session (SIGUSR1)
 #   flowstate.sh stop       end the session and close the window
+#   flowstate.sh skip       fast-forward to the next phase (SIGUSR2)
 #
 # Inside the timer window:  space = pause/resume · q = quit.
 #
@@ -18,8 +19,8 @@
 #   FOCUS_SEC / BREAK_SEC override the minutes in raw seconds (handy for testing)
 #   SOUND=0 disables the phase bells, NOTIFY=0 disables the end notification
 #
-# The bar widget reads phase + remaining seconds from
-# ~/.local/state/flowstate/bar  ("focus 1499", "break 299 paused", "idle 0").
+# The bar + panel read phase + remaining seconds + run/paused + done blocks from
+# ~/.local/state/flowstate/bar  ("focus 1499 run 0", "break 299 paused 1").
 
 set -u
 
@@ -59,10 +60,10 @@ SND_BREAK="/usr/share/sounds/freedesktop/stereo/bell.oga"
 SND_WORK="/usr/share/sounds/freedesktop/stereo/complete.oga"
 SND_END="/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga"
 
-write_state() { # $1 phase, $2 remaining seconds, $3 paused (0/1)
-  local suffix=""
-  (( ${3:-0} )) && suffix=" paused"
-  printf '%s %s%s\n' "$1" "$2" "$suffix" > "$STATE"
+write_state() { # $1 phase, $2 remaining seconds, $3 paused (0/1), $4 done blocks
+  local suffix="run"
+  (( ${3:-0} )) && suffix="paused"
+  printf '%s %s %s %s\n' "$1" "$2" "$suffix" "${4:-0}" > "$STATE"
 }
 
 cue() {
@@ -127,6 +128,7 @@ build_clock() { # $1=mm (2 digits) $2=ss (2 digits) $3=colon visible (0/1)
 # ────────────────────────────────────────────────────────── session renderer
 PAUSED=0
 remain_at_pause=0
+SKIP_NEXT=0
 
 toggle_pause() {
   if (( PAUSED )); then
@@ -137,6 +139,12 @@ toggle_pause() {
     remain_at_pause=$(( end - $(date +%s) ))
     (( remain_at_pause < 0 )) && remain_at_pause=0
   fi
+}
+
+request_skip() {
+  # a counter, not a flag: rapid clicks each queue one phase advance, so none
+  # get lost when several signals land inside a single wait slice
+  SKIP_NEXT=$(( SKIP_NEXT + 1 ))
 }
 
 cleanup() {
@@ -158,6 +166,7 @@ run() {
   trap cleanup EXIT
   trap 'exit 0' INT TERM HUP
   trap toggle_pause USR1
+  trap request_skip USR2
 
   # phase plan: CYCLES × (focus → break)
   PHASES=()
@@ -175,6 +184,25 @@ run() {
 
   while :; do
     now=$(date +%s)
+    if (( SKIP_NEXT > 0 )); then
+      PAUSED=0
+      idx=$(( idx + SKIP_NEXT ))
+      SKIP_NEXT=0
+      if (( idx >= ${#PHASES[@]} )); then
+        cue "$SND_END"
+        notify_done
+        write_state idle 0
+        build_clock 00 00 1
+        draw "${C_DONE}" "✓ session complete" "${C_DONE}" ""
+        sleep 2
+        exit 0
+      fi
+      phase=${PHASES[$idx]}
+      total=${TOTALS[$idx]}
+      end=$(( now + total ))
+      remain=$total
+      if [[ $phase == "break" ]]; then cue "$SND_BREAK"; else cue "$SND_WORK"; fi
+    fi
     if (( ! PAUSED )); then
       remain=$(( end - now ))
       if (( remain < 0 )); then
@@ -221,7 +249,7 @@ run() {
     (( PAUSED )) && label="‖ paused"
     draw "$C" "$label" "$C" "$dots"
 
-    write_state "$phase" "$remain" "$PAUSED"
+    write_state "$phase" "$remain" "$PAUSED" "$filled"
 
     key=""
     if (( interactive )); then
@@ -229,7 +257,10 @@ run() {
       [[ $key == " " ]] && toggle_pause
       [[ $key == q || $key == Q || $key == $'\e' ]] && exit 0
     else
-      sleep 1
+      # sliced 1s wait: a trapped skip/pause breaks out within ~0.1s instead
+      # of after a full second, so clicks take effect (and get confirmed by
+      # the panel probe) almost immediately
+      for ((w = 0, p0 = PAUSED; w < 10 && ! SKIP_NEXT && PAUSED == p0; w++)); do sleep 0.1; done
     fi
   done
 }
@@ -291,12 +322,16 @@ case "${1:-toggle}" in
     pid=$(renderer_pid)
     [[ -n $pid ]] && kill -USR1 "$pid" 2>/dev/null
     ;;
+  skip)
+    pid=$(renderer_pid)
+    [[ -n $pid ]] && kill -USR2 "$pid" 2>/dev/null
+    ;;
   stop)
     pkill -TERM -f -- "flowstate\.sh run$" 2>/dev/null
     write_state idle 0
     ;;
   *)
-    echo "usage: flowstate.sh [toggle|run|pause|stop]" >&2
+    echo "usage: flowstate.sh [toggle|run|pause|stop|skip]" >&2
     exit 2
     ;;
 esac

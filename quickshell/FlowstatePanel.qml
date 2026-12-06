@@ -22,12 +22,21 @@ SidePanelWindow {
 
     readonly property bool running: flowPanel.phase !== "idle"
 
-    // finished focus blocks, tracked by watching focus→break transitions in
-    // the state file (the script doesn't report cycle count itself)
+    // finished focus blocks, reported by the script (4th state field); tracked
+    // via focus→break transitions only for legacy 3-field state lines
     property int doneBlocks: 0
     property string lastPhase: "idle"
+    // optimistic-update lockout: while pending, periodic probes must not
+    // overwrite the just-clicked state with a stale pre-click read (that was
+    // the paused/playing flip-flop)
+    property bool pending: false
+    property string pendingPhase: ""
+    property bool pendingPaused: false
+    property real pendingSince: 0
     // timestamp of the last Enter/primary press, for the debounce below
     property real lastPrimary: 0
+    // same 600ms rule for pause: a double-click must not pause-then-instantly-resume
+    property real lastPause: 0
 
     function fmt(s) {
         s = Math.max(0, s);
@@ -63,14 +72,28 @@ SidePanelWindow {
         stdout: SplitParser {
             onRead: line => {
                 var p = line.trim().split(" ");
-                flowPanel.phase = p[0] || "idle";
+                var ph = p[0] || "idle";
+                var pa = p[2] === "paused";
+                if (flowPanel.pending) {
+                    if (ph === flowPanel.pendingPhase && pa === flowPanel.pendingPaused)
+                        flowPanel.pending = false;
+                    else if (Date.now() - flowPanel.pendingSince > 1500)
+                        flowPanel.pending = false;  // never confirmed; take the truth
+                    else
+                        return;  // stale pre-click read; keep the optimistic UI
+                }
+                flowPanel.phase = ph;
                 flowPanel.seconds = parseInt(p[1]) || 0;
-                flowPanel.paused = p[2] === "paused";
-                if (flowPanel.phase === "break" && flowPanel.lastPhase === "focus")
-                    flowPanel.doneBlocks = Math.min(flowPanel.doneBlocks + 1, flowPanel.cycles);
-                if (flowPanel.phase === "idle")
+                flowPanel.paused = pa;
+                if (ph === "idle")
                     flowPanel.doneBlocks = 0;
-                flowPanel.lastPhase = flowPanel.phase;
+                else if (p[3] === undefined) {
+                    // legacy 3-field state: count the transition ourselves
+                    if (ph === "break" && flowPanel.lastPhase === "focus")
+                        flowPanel.doneBlocks = Math.min(flowPanel.doneBlocks + 1, flowPanel.cycles);
+                } else
+                    flowPanel.doneBlocks = Math.min(parseInt(p[3]) || 0, flowPanel.cycles);
+                flowPanel.lastPhase = ph;
             }
         }
     }
@@ -87,14 +110,39 @@ SidePanelWindow {
             flowPanel.doneBlocks = 0;
         } else if (cmd === "pause") {
             flowPanel.paused = !flowPanel.paused;
+        } else if (cmd === "skip") {
+            // optimistic UI: the backend advances one phase per click, so flip
+            // immediately (the probe confirms/corrects within ~0.5s).
+            // doneBlocks/lastPhase stay for the probe: the script reports the
+            // exact count, so no local guessing that could double-count.
+            if (flowPanel.running) {
+                if (flowPanel.phase === "focus")
+                    flowPanel.phase = "break";
+                else if (flowPanel.phase === "break")
+                    flowPanel.phase = "focus";
+                flowPanel.paused = false;
+            }
         }
         Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/hypr/flowstate.sh", cmd]);
+        // arm the lockout AFTER the optimistic flip above, so the pending
+        // expectation matches what the user now sees
+        flowPanel.pendingPhase = flowPanel.phase;
+        flowPanel.pendingPaused = flowPanel.paused;
+        flowPanel.pendingSince = Date.now();
+        flowPanel.pending = true;
         probeKick.restart();
     }
 
     function togglePause() {
-        if (flowPanel.running)
-            flowPanel.action("pause");
+        if (!flowPanel.running)
+            return;
+        // one decisive toggle per press: a double-click must not
+        // pause-then-instantly-resume (same 600ms rule as primaryAction)
+        var now = Date.now();
+        if (now - (flowPanel.lastPause || 0) < 600)
+            return;
+        flowPanel.lastPause = now;
+        flowPanel.action("pause");
     }
 
     // enter: start the session when idle, stop it when running
@@ -216,6 +264,7 @@ SidePanelWindow {
                 width: parent.width
                 height: 46
                 radius: 0
+                opacity: primaryMouse.pressed ? 0.6 : 1
                 color: !flowPanel.running ? flowPanel.pal.accent
                     : primaryMouse.containsMouse ? flowPanel.pal.hover : flowPanel.pal.row
                 border.width: 1
@@ -244,6 +293,7 @@ SidePanelWindow {
                 width: parent.width
                 height: 38
                 radius: 0
+                opacity: pauseMouse.pressed ? 0.6 : 1
                 visible: flowPanel.running
                 color: pauseMouse.containsMouse ? flowPanel.pal.hover : flowPanel.pal.row
                 border.width: 1
@@ -264,6 +314,34 @@ SidePanelWindow {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: flowPanel.togglePause()
+                }
+            }
+
+            // ---- skip / fast-forward to the next phase ---------------------------
+            Rectangle {
+                width: parent.width
+                height: 38
+                radius: 0
+                opacity: skipMouse.pressed ? 0.6 : 1
+                visible: flowPanel.running
+                color: skipMouse.containsMouse ? flowPanel.pal.hover : flowPanel.pal.row
+                border.width: 1
+                border.color: flowPanel.pal.border
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "⏩  skip"
+                    color: flowPanel.pal.fg
+                    font.family: flowPanel.pal.font
+                    font.pixelSize: 12
+                }
+
+                MouseArea {
+                    id: skipMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: flowPanel.action("skip")
                 }
             }
 
